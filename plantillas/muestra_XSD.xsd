@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://empresa.com/schemas/pedido"
+           xmlns:tns="http://empresa.com/schemas/pedido"
+           elementFormDefault="qualified">
+
+  <xs:element name="Pedido">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="NumeroPedido"   type="xs:string"/>
+        <xs:element name="FechaEmision"   type="xs:date"/>
+        <xs:element name="Organizacion"   type="xs:string"/>
+        <xs:element name="Proveedor">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Codigo"   type="xs:string"/>
+              <xs:element name="Nombre"   type="xs:string"/>
+              <xs:element name="RUC"      type="xs:string" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Lineas">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Linea" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="NumeroLinea"  type="xs:integer"/>
+                    <xs:element name="CodigoItem"   type="xs:string"/>
+                    <xs:element name="Descripcion"  type="xs:string"/>
+                    <xs:element name="Cantidad"     type="xs:decimal"/>
+                    <xs:element name="PrecioUnit"   type="xs:decimal"/>
+                    <xs:element name="Importe"      type="xs:decimal"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="TotalPedido"    type="xs:decimal"/>
+        <xs:element name="Moneda"         type="xs:string"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

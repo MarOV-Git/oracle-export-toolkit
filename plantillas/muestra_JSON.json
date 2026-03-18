@@ -1,0 +1,20 @@
+{
+  "order": {
+    "orderId": "ORD-2024-0001",
+    "customerId": "CUST-001",
+    "orderDate": "2024-05-03",
+    "status": "PENDING",
+    "lines": [
+      {
+        "lineId": 1,
+        "itemCode": "ITEM-001",
+        "description": "Producto de ejemplo",
+        "quantity": 5,
+        "unitPrice": 120.00,
+        "total": 600.00
+      }
+    ],
+    "totalAmount": 600.00,
+    "currency": "USD"
+  }
+}
